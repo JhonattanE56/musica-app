@@ -21,11 +21,12 @@
     });
 
     // Rutas públicas de álbumes
+    // Buscador
+    Route::get('albums/search', [AlbumController::class, 'search'])->name('albums.search');
     Route::resource('albums', AlbumController::class);
 
     // Rutas protegidas: solo usuarios autenticados
-
     Route::middleware('auth')->group(function () {
-        Route::resource('albums', AlbumController::class)->except(['index', 'show']);
+        Route::resource('albums', AlbumController::class)->except(['index', 'show', 'search']);
     });
 

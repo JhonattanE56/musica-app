@@ -7,6 +7,7 @@
             @auth
                 <a href="{{ route('albums.create') }}" class="btn btn-primary">+ Añadir álbum</a>
             @endauth
+            <a href="{{ route('albums.search') }}">Buscar albúms</a>
         </div>
 
         @if(session('success'))

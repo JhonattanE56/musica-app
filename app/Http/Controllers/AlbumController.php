@@ -87,4 +87,14 @@
                 abort(403);
             }
         }
+
+        public function search(Request $request)
+        {
+            $results = [];
+            $query = Album::query();
+
+            $albums = $query->paginate(10)->withQueryString();
+            $genres = Album::distinct()->orderBy('genre')->pluck('genre');
+            return view('albums.search', compact('albums', 'genres', 'results'));
+        }
     }
